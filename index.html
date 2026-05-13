@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Catphinaud on GitHub: public repositories and recent activity."
+    />
+    <meta name="theme-color" content="#141611" />
+    <title>Catphinaud on GitHub</title>
+    <link rel="preconnect" href="https://api.github.com" />
+    <link rel="preconnect" href="https://avatars.githubusercontent.com" />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="identity">
+          <img
+            id="profile-avatar"
+            class="avatar"
+            src="https://github.com/Catphinaud.png"
+            alt="Catphinaud GitHub avatar"
+            width="48"
+            height="48"
+          />
+          <div>
+            <h1 id="profile-name">Catphinaud</h1>
+            <div class="subhead" id="profile-bio">
+              Public repositories and recent GitHub activity.
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="toolbar" aria-label="Links">
+        <a class="button" href="https://github.com/Catphinaud">GitHub</a>
+        <a class="button muted-button" href="https://github.com/Catphinaud?tab=repositories">
+          Repositories
+        </a>
+        <a class="button muted-button" href="#plugins-title">Plugins</a>
+        <a class="button muted-button" href="https://github.com/Catphinaud/catphinaud.github.io">
+          Source
+        </a>
+      </nav>
+
+      <section class="stats" aria-label="GitHub profile statistics">
+        <div class="stat">
+          <div class="label">Handle</div>
+          <div class="value">
+            <a class="code-link" href="https://github.com/Catphinaud">@Catphinaud</a>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="label">Repositories</div>
+          <div class="value" id="stat-repos">-</div>
+        </div>
+        <div class="stat">
+          <div class="label">Updated</div>
+          <div class="value" id="updatedAt">-</div>
+        </div>
+      </section>
+
+      <section aria-labelledby="plugins-title">
+        <h2 id="plugins-title">Dalamud Plugins</h2>
+        <div class="install-box">
+          <div class="label">Install</div>
+          <ol>
+            <li>Open Dalamud settings.</li>
+            <li>Go to Experimental settings.</li>
+            <li>Add this URL to custom plugin repositories:</li>
+          </ol>
+          <code class="repo-url">
+            https://raw.githubusercontent.com/Catphinaud/DalamudPlugins/refs/heads/main/pluginmaster.json
+          </code>
+        </div>
+      </section>
+
+      <section aria-labelledby="repositories-title">
+        <h2 id="repositories-title">Repositories</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Language</th>
+                <th>Updated</th>
+                <th>Description</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="repo-table">
+              <tr>
+                <td colspan="5" class="empty">Loading repositories...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="routes" aria-labelledby="activity-title">
+        <h2 id="activity-title">Recent</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Updated</th>
+                <th>Repository</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="activity-table">
+              <tr>
+                <td colspan="3" class="empty">Loading recent activity...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
