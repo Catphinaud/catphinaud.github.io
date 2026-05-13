@@ -88,7 +88,7 @@ h2 {
 
 .toolbar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(130px, 180px));
+  grid-template-columns: repeat(2, minmax(130px, 180px));
   gap: 8px;
   margin: 0 0 14px;
 }
@@ -125,7 +125,7 @@ h2 {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   margin: 0 0 14px;
   border: 1px solid var(--line);

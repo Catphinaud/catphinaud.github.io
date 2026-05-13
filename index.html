@@ -40,10 +40,6 @@
         <a class="button muted-button" href="https://github.com/Catphinaud?tab=repositories">
           Repositories
         </a>
-        <a class="button muted-button" href="#plugins-title">Plugins</a>
-        <a class="button muted-button" href="https://github.com/Catphinaud/catphinaud.github.io">
-          Source
-        </a>
       </nav>
 
       <section class="stats" aria-label="GitHub profile statistics">
@@ -56,6 +52,10 @@
         <div class="stat">
           <div class="label">Repositories</div>
           <div class="value" id="stat-repos">-</div>
+        </div>
+        <div class="stat">
+          <div class="label">Plugins</div>
+          <div class="value" id="stat-plugins">-</div>
         </div>
         <div class="stat">
           <div class="label">Updated</div>
@@ -75,6 +75,24 @@
           <code class="repo-url">
             https://raw.githubusercontent.com/Catphinaud/DalamudPlugins/refs/heads/main/pluginmaster.json
           </code>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plugin</th>
+                <th>Version</th>
+                <th>API</th>
+                <th>Tags</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="plugin-table">
+              <tr>
+                <td colspan="5" class="empty">Loading plugins...</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 

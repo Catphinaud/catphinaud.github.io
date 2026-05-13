@@ -1,4 +1,6 @@
 const GITHUB_USER = "Catphinaud";
+const PLUGINMASTER_URL =
+  "https://raw.githubusercontent.com/Catphinaud/DalamudPlugins/refs/heads/main/pluginmaster.json";
 const profileUrl = `https://api.github.com/users/${GITHUB_USER}`;
 const reposUrl = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`;
 
@@ -120,6 +122,93 @@ function renderRepos(repos) {
   }
 }
 
+function getPluginValue(plugin, keys) {
+  for (const key of keys) {
+    if (plugin[key] !== undefined && plugin[key] !== null && plugin[key] !== "") {
+      return plugin[key];
+    }
+  }
+  return "";
+}
+
+function normalizePlugins(data) {
+  if (Array.isArray(data)) {
+    return data;
+  }
+
+  if (Array.isArray(data?.Plugins)) {
+    return data.Plugins;
+  }
+
+  if (Array.isArray(data?.plugins)) {
+    return data.plugins;
+  }
+
+  return [];
+}
+
+function renderPlugins(data) {
+  const pluginTable = document.getElementById("plugin-table");
+  const plugins = normalizePlugins(data).sort((a, b) => {
+    const aName = getPluginValue(a, ["Name", "name", "InternalName", "internalName"]);
+    const bName = getPluginValue(b, ["Name", "name", "InternalName", "internalName"]);
+    return String(aName).localeCompare(String(bName));
+  });
+
+  pluginTable.replaceChildren();
+  setText("stat-plugins", formatNumber(plugins.length));
+
+  if (plugins.length === 0) {
+    const row = document.createElement("tr");
+    const cell = makeCell("No plugins found in the manifest.", "empty");
+    cell.colSpan = 5;
+    row.append(cell);
+    pluginTable.append(row);
+    return;
+  }
+
+  pluginTable.append(...plugins.map(createPluginRow));
+}
+
+function createPluginRow(plugin) {
+  const row = document.createElement("tr");
+  const name = getPluginValue(plugin, ["Name", "name", "InternalName", "internalName"]);
+  const version = getPluginValue(plugin, [
+    "AssemblyVersion",
+    "assemblyVersion",
+    "Version",
+    "version",
+  ]);
+  const api = getPluginValue(plugin, [
+    "DalamudApiLevel",
+    "dalamudApiLevel",
+    "ApplicableVersion",
+    "applicableVersion",
+  ]);
+  const tags = getPluginValue(plugin, ["Tags", "tags", "CategoryTags", "categoryTags"]);
+  const description =
+    getPluginValue(plugin, ["Punchline", "punchline"]) ||
+    getPluginValue(plugin, ["Description", "description"]);
+
+  row.append(
+    makeCell(name, "language"),
+    makeCell(version || "-", "time"),
+    makeCell(api || "-", "time"),
+    makeCell(Array.isArray(tags) ? tags.join(", ") : tags || "-", "desc"),
+    makeCell(description || "", "desc"),
+  );
+  return row;
+}
+
+function renderPluginError() {
+  const pluginTable = document.getElementById("plugin-table");
+  const row = document.createElement("tr");
+  const cell = makeCell("Could not load plugins from the manifest.", "empty");
+  cell.colSpan = 5;
+  row.append(cell);
+  pluginTable.replaceChildren(row);
+}
+
 function createRepoRow(repo) {
   const row = document.createElement("tr");
   const name = makeLinkCell(repo.name, repo.html_url);
@@ -187,4 +276,18 @@ async function loadGithubData() {
   }
 }
 
+async function loadPluginData() {
+  try {
+    const response = await fetch(PLUGINMASTER_URL);
+    if (!response.ok) {
+      throw new Error("Plugin manifest request failed");
+    }
+
+    renderPlugins(await response.json());
+  } catch (error) {
+    renderPluginError();
+  }
+}
+
 loadGithubData();
+loadPluginData();
